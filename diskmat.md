@@ -38,7 +38,7 @@ $$
 $$
 </div>
 
-**Quantifier Logic Rules**:
+**Quantifier Logic:**
 
 <div class="katex-flalign">
 
@@ -67,6 +67,36 @@ $$
 | | | |
 | $A \models B$ | Formulas | Expression | $B$ is a logically consequence of $A$ |
 | $A \equiv B$ | Formulas | Expression | $A$ is logically equivalent to $B$ |
+
+**Proof System:** $\mathcal{\Pi} = (\mathcal{S}, \mathcal{P}, \tau, \phi)$ \
+$\implies \mathcal{S}~$: Set of Expressions \
+$\implies \mathcal{P}~$: Set of Proofs \
+$\implies \tau: \mathcal{S} \to \set{0, 1}$ (Expression true?) \
+$\implies \phi: \mathcal{S} \times \mathcal{P} \to \set{0, 1}$ (is $s \in \mathcal{S}$ proved by $p \in \mathcal{P}$ ?)
+
+$\implies L \dot{\iff} \set{s \in \mathcal{S} | \tau(s) = 1}$ (Language: Set of true Expressions) \
+$\implies \phi(s, p) = 1 \to \tau(s) = 1$ (Property: Soundness) \
+$\implies \tau(s) = 1 \to \exists p \in \mathcal{P}: \phi(s, p) = 1$ (Property: Completeness)
+
+**For Logics:**
+Formula $S \subseteq \Lambda^\ast$, Variable $V \subseteq \Lambda$
+
+**Interpretation:** $\mathcal{A} = (\mathcal{U}, \varPhi, \Psi, \xi)$\
+$\implies \mathcal{U}$: Universe \
+$\implies \varPhi(f\sub{i}^{(k\sub{i})}) = \mathcal{U}^{k\sub{i}} \to \mathcal{U} \dot{\iff} f^\mathcal{A}$ (Functions)\
+$\implies \Psi(P\sub{i}^{(k\sub{i})}) = \mathcal{U}^{k\sub{i}} \to \set{0, 1} \dot{\iff} P^\mathcal{A}$ (Predicates)\
+$\implies \xi(x\sub{i}) \in \mathcal{U} \dot{\iff} x^\mathcal{A}$ (Variables)
+
+$\implies \mathcal{A}(t) = \xi(t)$ \
+$\implies \mathcal{A}(f(t\sub{1}, \dots, t\sub{k})) = \varPhi(f)(\mathcal{A}(t\sub{1}), \dots, \mathcal{A}(t\sub{k}))$ \
+$\implies \mathcal{A}(P(t\sub{1}, \dots, t\sub{k})) = \Psi(P)(\mathcal{A}(t\sub{1}), \dots, \mathcal{A}(x\sub{t}))$ \
+$\implies \mathcal{A}(\forall x: F) = 1 \dot{\iff} \mathcal{A}\sub{[x \to u]}(F) = 1$ for all $u \in \mathcal{U}$ \
+$\implies \mathcal{A}(\exists x: F) = 1 \dot{\iff} \mathcal{A}\sub{[x \to u]}(F) = 1$ for at least one $u \in \mathcal{U}$
+
+**Semantics:** $\sigma(F, \mathcal{A}) = \mathcal{A}(F)$ \
+$\implies \sigma(F \land G, \mathcal{A}) = 1 \dot{\iff} \sigma(F, \mathcal{A}) = 1$ and $\sigma(G, \mathcal{A}) = 1$ \
+$\implies \sigma(F \lor G, \mathcal{A}) = 1 \dot{\iff} \sigma(F, \mathcal{A}) = 1$ or $\sigma(G, \mathcal{A}) = 1$ \
+etc.
 
 ### $\mathcal{S}\text{ets}$
 
@@ -110,8 +140,8 @@ $\rho \circ \sigma \dot{\iff} \Set{(a, c) | \exists b: (a, b) \in \rho \land (b,
 | Reflexitivity | $\forall a: (a \rel{\rho} a)$ | $\text{id}_A \subseteq \rho$ |
 | Irreflexitivity | $\forall a: \lnot(a \rel{\rho} a)$ | $\rho \cap \text{id}_A = \varnothing$ |
 | Symmetry | $a \rel{\rho} b \leftrightarrow b \rel{\rho} a$ | $\rho = \hat{\rho}$ |
-| Antisymmetry | $a \rel{\rho} b \land b \rel{\rho} a \to a = b$ | $\rho \cap \hat{\rho} = \text{id}_A$ |
-| Transitivity | $a \rel{\rho} b \land b \rel{\rho} c \leftrightarrow a \rel{\rho} c$ | $\rho^2 \subseteq \rho$ |
+| Antisymmetry | $a \rel{\rho} b \land b \rel{\rho} a \to a = b$ | $\rho \cap \hat{\rho} \subseteq \text{id}_A$ |
+| Transitivity | $a \rel{\rho} b \land b \rel{\rho} c \to a \rel{\rho} c$ | $\rho^2 \subseteq \rho$ |
 
 $\implies$ Reflexivity and Irreflexitivity are **mutually exclusive** \
 $\implies$ Symmetry and Antisymmetry are **NOT mutually exclusive** (both possible at once) \
@@ -145,7 +175,7 @@ $a(x)=a\sub{d}x^{d}+a\sub{d-1}x^{d-1}+\dots+a\sub{1}x+a\sub{0}=\displaystyle\sum
 $\deg(a(x)) = $ greatest $i$ for which $a\sub{i} \neq 0$ \
 Special polynomial $0$ has $deg(0) = -\infin$
 
-**Greatest Comon Divisor:** \
+**Greatest Common Divisor:** \
 $\displaystyle \gcd(a, b) = \prod\sub{i} p\sub{i}^{\min(e\sub{i}, f\sub{i})}$ \
 $\gcd(a, b) \implies \exists u,v: ua + vb$ \
 $\gcd(a, b) = 1 \implies a$ and $b$ called relatively prime \
@@ -220,7 +250,8 @@ $\quad2. \braket{R;\cdot~;1}$ monoid. Iff commutative $\implies$ **Commutative R
 $\quad3.~ \forall a,b,c: a(b + c) = ab + ac \land (b + c)a = ba + ca$ _(distributivity laws)_ \
 $\implies$ Given $u \in R~$ iff multiplicative inverse exists then $u$ is called _unit_. \
 $\implies$ Set of units of $R$ is denoted as $R^\ast = \set{u \in R | \exists u^{-1}: uu^{-1} = u^{-1}u = 1 }$ \
-$\implies$ For any Commutative Ring $R$, $R[x]$ is also commutative ring.
+$\implies$ For any Commutative Ring $R$, $R[x]$ is also commutative ring. \
+$\implies F[x]\sub{m(x)} \dot{\iff} \set{a(x) \in F[x] | deg(a(x)) \lt deg(m(x))}$
 
 **Zero Divisor:** $a \neq 0 \in R$ if $\exists b \neq 0 \in R: ab = 0$ \
 **Integral Domain:** nontrivial commutative ring without zerodivisors \
@@ -228,4 +259,19 @@ $\implies \forall a, b: (ab = 0 \to a = 0 \lor b = 0)$
 
 **Field:** nontrivial commutative ring $F$ in which every
 nonzero element is a _unit_ ($F^\ast = F \setminus\{0\}$). \
-$\implies p$ prime $\iff \Z\sub{p}$ field.
+$\implies p$ prime $\iff \Z\sub{p}$ field. \
+$\implies \alpha \in F$ is root of $a(x)$ over $F \leftrightarrow x - \alpha$ divides $a(x)$ \
+$\implies F[x]\sub{m(x)}$ field $\dot{\iff} m(x)$ irreducible
+
+# Tables
+
+<details open><summary><b>Possible Polynomial Values</b></summary>
+
+|$P\equiv\sub{m}$|2|3|5|7|11|
+|:-:|:-:|:-:|:-:|:-:|:-:|
+|$x^2$|All|$\set{0,1}$|$\set{0,1,4}$|$\set{0,1,2,4}$|$\set{0,1,3,4,5,9}$|
+|$x^3$|All|All|All|$\set{0,1,6}$|All|
+|$x^4$|All|$\set{0,1}$|$\set{0,1}$|$\set{0,1,2,4}$|$\set{0,1,3,4,5,9}$|
+|$x^5$|All|All|All|All|$\set{0,1,10}$|
+
+</details>
