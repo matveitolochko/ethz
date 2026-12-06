@@ -267,11 +267,11 @@ $\implies F[x]\sub{m(x)}$ field $\dot{\iff} m(x)$ irreducible
 
 <details open><summary><b>Possible Polynomial Values</b></summary>
 
-|$P\equiv\sub{m}$|2|3|5|7|11|
-|:-:|:-:|:-:|:-:|:-:|:-:|
-|$x^2$|All|$\set{0,1}$|$\set{0,1,4}$|$\set{0,1,2,4}$|$\set{0,1,3,4,5,9}$|
-|$x^3$|All|All|All|$\set{0,1,6}$|All|
-|$x^4$|All|$\set{0,1}$|$\set{0,1}$|$\set{0,1,2,4}$|$\set{0,1,3,4,5,9}$|
-|$x^5$|All|All|All|All|$\set{0,1,10}$|
+| $P\equiv\sub{m}$ | 2 | 3 | 5 | 7 | 11 |
+| :-: | :-: | :-: | :-: | :-: | :-: |
+| $x^2$ | All | $\set{0,1}$ | $\set{0,1,4}$ | $\set{0,1,2,4}$ | $\set{0,1,3,4,5,9}$ |
+| $x^3$ | All | All | All | $\set{0,1,6}$ | All |
+| $x^4$ | All | $\set{0,1}$ | $\set{0,1}$ | $\set{0,1,2,4}$ | $\set{0,1,3,4,5,9}$ |
+| $x^5$ | All | All | All | All | $\set{0,1,10}$ |
 
 </details>
