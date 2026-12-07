@@ -69,11 +69,10 @@ $$
 | $A \equiv B$ | Formulas | Expression | $A$ is logically equivalent to $B$ |
 
 **Proof System:** $\mathcal{\Pi} = (\mathcal{S}, \mathcal{P}, \tau, \phi)$ \
-$\implies \mathcal{S}~$: Set of Expressions \
-$\implies \mathcal{P}~$: Set of Proofs \
-$\implies \tau: \mathcal{S} \to \set{0, 1}$ (Expression true?) \
-$\implies \phi: \mathcal{S} \times \mathcal{P} \to \set{0, 1}$ (is $s \in \mathcal{S}$ proved by $p \in \mathcal{P}$ ?)
-
+$\quad1.\space \mathcal{S}\space$: Set of Expressions \
+$\quad2.\space \mathcal{P}\space$: Set of Proofs \
+$\quad3.\space \tau: \mathcal{S} \to \set{0, 1}$ (Expression true?) \
+$\quad4.\space \phi: \mathcal{S} \times \mathcal{P} \to \set{0, 1}$ (is $s \in \mathcal{S}$ proved by $p \in \mathcal{P}$ ?) \
 $\implies L \dot{\iff} \set{s \in \mathcal{S} | \tau(s) = 1}$ (Language: Set of true Expressions) \
 $\implies \phi(s, p) = 1 \to \tau(s) = 1$ (Property: Soundness) \
 $\implies \tau(s) = 1 \to \exists p \in \mathcal{P}: \phi(s, p) = 1$ (Property: Completeness)
@@ -82,11 +81,10 @@ $\implies \tau(s) = 1 \to \exists p \in \mathcal{P}: \phi(s, p) = 1$ (Property: 
 Formula $S \subseteq \Lambda^\ast$, Variable $V \subseteq \Lambda$
 
 **Interpretation:** $\mathcal{A} = (\mathcal{U}, \varPhi, \Psi, \xi)$\
-$\implies \mathcal{U}$: Universe \
-$\implies \varPhi(f\sub{i}^{(k\sub{i})}) = \mathcal{U}^{k\sub{i}} \to \mathcal{U} \dot{\iff} f^\mathcal{A}$ (Functions)\
-$\implies \Psi(P\sub{i}^{(k\sub{i})}) = \mathcal{U}^{k\sub{i}} \to \set{0, 1} \dot{\iff} P^\mathcal{A}$ (Predicates)\
-$\implies \xi(x\sub{i}) \in \mathcal{U} \dot{\iff} x^\mathcal{A}$ (Variables)
-
+$\quad1.\space \mathcal{U}$: Universe \
+$\quad2.\space \varPhi(f\sub{i}^{(k\sub{i})}) = \mathcal{U}^{k\sub{i}} \to \mathcal{U} \dot{\iff} f^\mathcal{A}$ (Functions)\
+$\quad3.\space \Psi(P\sub{i}^{(k\sub{i})}) = \mathcal{U}^{k\sub{i}} \to \set{0, 1} \dot{\iff} P^\mathcal{A}$ (Predicates)\
+$\quad4.\space \xi(x\sub{i}) \in \mathcal{U} \dot{\iff} x^\mathcal{A}$ (Variables) \
 $\implies \mathcal{A}(t) = \xi(t)$ \
 $\implies \mathcal{A}(f(t\sub{1}, \dots, t\sub{k})) = \varPhi(f)(\mathcal{A}(t\sub{1}), \dots, \mathcal{A}(t\sub{k}))$ \
 $\implies \mathcal{A}(P(t\sub{1}, \dots, t\sub{k})) = \Psi(P)(\mathcal{A}(t\sub{1}), \dots, \mathcal{A}(x\sub{t}))$ \
@@ -121,7 +119,7 @@ $$
 
 **Cartesian Product:** $A \times B \dot{\iff} \Set{(a, b) | a \in A \land b \in B}$ \
 $\implies |A \times B| = |A| \cdot |B|$ \
-$\implies \text{X}\sub{i=1}^k A\sub{i}=\Set{(a\sub{1}, \dots, a\sub{k}) | a\sub{i} \in A\sub{i} ~\forall i \in [1, \dots, k]}$ \
+$\implies \text{X}\sub{i=1}^k A\sub{i}=\Set{(a\sub{1}, \dots, a\sub{k}) | a\sub{i} \in A\sub{i} \space\forall i \in [1, \dots, k]}$ \
 **Powerset:** $\mathcal{P}(A) \dot{\iff} \Set{S | S \subseteq A}$. \
 $\implies$ If $A$ finite with cardinality $k$, $\mathcal{P}(A)$  has cardinality $2^k$ \
 **Partition:** $\bigcup\sub{i \in \mathcal{I}} S\sub{i} = A$ where $S\sub{i} \cap S\sub{j} = \varnothing \space\forall i \neq j$
@@ -228,11 +226,11 @@ $\implies$ **Commutativity:** $a\ast b = b\ast a$
 | **Group** | Required | Required | Required | |
 | **Abelian Group** | Required | Required | Required | Required |
 
-**Homomorphisms** Given $\braket{G;\ast;\hat{~}~;e}$ and $\braket{H;\star;\tilde{~}~;e'}$, $\varPsi~$ Is a group Homomorphism iff:\
-$\quad1.~ \forall a, b: \varPsi(a \ast b) = \varPsi(a) \star \varPsi(b)$ \
-$\quad2.~ \forall a: \varPsi(\hat{a}) = \widetilde{\varPsi(a)}$ \
-$\quad3.~ \varPsi(e) = e'$ \
-$\implies \varPsi~$ bijektiv $\implies G \simeq H$ (**Isomorphism**)
+**Homomorphisms** Given $\braket{G;\ast;\hat{\space}\space;e}$ and $\braket{H;\star;\tilde{\space}\space;e'}$, $\varPsi\space$ Is a group Homomorphism iff:\
+$\quad1.\space \forall a, b: \varPsi(a \ast b) = \varPsi(a) \star \varPsi(b)$ \
+$\quad2.\space \forall a: \varPsi(\hat{a}) = \widetilde{\varPsi(a)}$ \
+$\quad3.\space \varPsi(e) = e'$ \
+$\implies \varPsi\space$ bijektiv $\implies G \simeq H$ (**Isomorphism**)
 
 **Subgroups:** $G'$ is subgroup of $G$ if all operations are closed under $G'$
 
@@ -244,11 +242,11 @@ $\implies \text{ord}(e) = 1$
 **Cyclic Groups:** $G = \braket{g}$ where _generator_: $\braket{g} \dot{\iff} \set{e, g, g^2, \dots, g^{\text{ord}(g) - 1}}$ \
 $\implies \braket{g} = G \simeq \braket{\Z\sub{\text{ord}(G)}; \oplus} \implies$ **abelian**
 
-**Ring:** $\braket{R;+;-;0;\cdot~;1}$ where $(-)$ is negation, not subtraction. Satisfies: \
+**Ring:** $\braket{R;+;-;0;\cdot\space;1}$ where $(-)$ is negation, not subtraction. Satisfies: \
 $\quad1. \braket{R;+;-;0}$ Commutative/Abelian Group \
-$\quad2. \braket{R;\cdot~;1}$ monoid. Iff commutative $\implies$ **Commutative Ring** \
-$\quad3.~ \forall a,b,c: a(b + c) = ab + ac \land (b + c)a = ba + ca$ _(distributivity laws)_ \
-$\implies$ Given $u \in R~$ iff multiplicative inverse exists then $u$ is called _unit_. \
+$\quad2. \braket{R;\cdot\space;1}$ monoid. Iff commutative $\implies$ **Commutative Ring** \
+$\quad3.\space \forall a,b,c: a(b + c) = ab + ac \land (b + c)a = ba + ca$ _(distributivity laws)_ \
+$\implies$ Given $u \in R\space$ iff multiplicative inverse exists then $u$ is called _unit_. \
 $\implies$ Set of units of $R$ is denoted as $R^\ast = \set{u \in R | \exists u^{-1}: uu^{-1} = u^{-1}u = 1 }$ \
 $\implies$ For any Commutative Ring $R$, $R[x]$ is also commutative ring. \
 $\implies F[x]\sub{m(x)} \dot{\iff} \set{a(x) \in F[x] | deg(a(x)) \lt deg(m(x))}$
